@@ -107,6 +107,9 @@
 
     let hideTimer;
 
+    video.muted = false;
+    video.volume = 1;
+
     function fmt(s) {
       if (!isFinite(s)) return "0:00";
       const m = Math.floor(s / 60);
@@ -124,6 +127,7 @@
 
     function togglePlay() {
       if (video.paused) {
+        video.muted = false;
         video.play();
       } else {
         video.pause();
@@ -164,6 +168,10 @@
 
     muteBtn.addEventListener("click", () => {
       video.muted = !video.muted;
+      if (!video.muted && video.volume === 0) {
+        video.volume = 1;
+        volume.value = 1;
+      }
       muteBtn.textContent = video.muted ? "KAPALI" : "SES";
     });
 
@@ -185,9 +193,7 @@
     });
 
     video.play().catch(() => {
-      video.muted = true;
-      muteBtn.textContent = "KAPALI";
-      video.play().catch(() => {});
+      playBtn.textContent = ">";
     });
   </script>
 </body>
